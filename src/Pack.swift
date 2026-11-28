@@ -48,7 +48,7 @@ enum Pack {
                 && FileManager.default.fileExists(atPath: dest.path)
 
             if !already {
-                try Net.download(file.url, to: dest, expectedSha1: file.sha1) { _ in }
+                try Net.download(file.url, to: dest, expectedSha1: file.sha1)
                 downloaded += 1
             }
             new.files[file.path] = file.sha1

@@ -46,6 +46,8 @@ final class LauncherModel: ObservableObject {
         }
     }
     private var gameProcess: Process?
+    /// Фоновая задача чтения хвоста лога игры; останавливается вместе с игрой.
+    private var logTask: Task<Void, Never>?
 
     // Замени на свой репозиторий после загрузки на GitHub.
     nonisolated static let feedURL = "https://raw.githubusercontent.com/albert-moskow/Homecraft/main/latest.json"
@@ -53,11 +55,12 @@ final class LauncherModel: ObservableObject {
 
     init() {
         nickname = UserDefaults.standard.string(forKey: "nickname") ?? ""
-        let savedServer = UserDefaults.standard.string(forKey: "serverAddress")
-        if savedServer == nil || savedServer == "vivo-figurine.tun.playit.gg:25565" {
-            serverAddress = "vivo-figurine.tun.ply.gg:25565"
+        // Старый адрес содержал опечатку домена (playit.gg) — мигрируем на актуальный.
+        let legacyServer = "vivo-figurine.tun.playit.gg:25565"
+        if let saved = UserDefaults.standard.string(forKey: "serverAddress"), saved != legacyServer {
+            serverAddress = saved
         } else {
-            serverAddress = savedServer!
+            serverAddress = ServerRoute.endpoints[1].address
         }
         automaticServer = UserDefaults.standard.object(forKey: "automaticServer") as? Bool ?? true
         let saved = UserDefaults.standard.integer(forKey: "memoryMB")
@@ -251,12 +254,16 @@ final class LauncherModel: ObservableObject {
     }
 
     func performUpdate() {
-        guard !isBusy, let version = updateAvailable else { return }
-        Task {
-            isBusy = true
-            defer { isBusy = false }
+        guard !isBusy, updateAvailable != nil else { return }
+        let paths = self.paths
+        let feedURL = Self.feedURL
+        // Update.check и Update.apply блокируют поток: выполняем их вне
+        // главного, иначе интерфейс замирает на всё время проверки и скачивания.
+        Task.detached {
+            await MainActor.run { self.isBusy = true }
+            defer { Task { @MainActor in self.isBusy = false } }
             do {
-                let release = try Update.check(feedURL: Self.feedURL)
+                let release = try Update.check(feedURL: feedURL)
                 guard let release else { return }
                 try Update.apply(release, paths: paths) { msg, frac in
                     Task { @MainActor in
@@ -264,10 +271,9 @@ final class LauncherModel: ObservableObject {
                         self.progress = frac
                     }
                 }
-                _ = version
-                NSApplication.shared.terminate(nil)
+                await MainActor.run { NSApplication.shared.terminate(nil) }
             } catch {
-                errorText = error.localizedDescription
+                await MainActor.run { self.errorText = error.localizedDescription }
             }
         }
     }
@@ -340,7 +346,7 @@ final class LauncherModel: ObservableObject {
                     paths: paths,
                     java: java
                 ) { msg, frac in
-                    Task { @MainActor in self.status = msg; self.progress = 0.5 + frac * 0.15 }
+                    Task { @MainActor in self.status = msg; self.progress = 0.5 + frac * 0.1 }
                 }
 
                 Self.log("neoforge OK: \(neoId)")
@@ -350,7 +356,7 @@ final class LauncherModel: ObservableObject {
                 let data = try Net.data(Self.packURL)
                 let manifest = try JSONDecoder().decode(ModpackManifest.self, from: data)
                 let downloaded = try Pack.sync(manifest, paths: paths) { msg, frac in
-                    Task { @MainActor in self.status = msg; self.progress = 0.65 + frac * 0.3 }
+                    Task { @MainActor in self.status = msg; self.progress = 0.6 + frac * 0.3 }
                 }
                 await MainActor.run { self.packVersion = manifest.version }
 
@@ -384,6 +390,7 @@ final class LauncherModel: ObservableObject {
                     Task { @MainActor in
                         self.status = "Игра закрыта (код \(p.terminationStatus))"
                         self.gameProcess = nil
+                        self.logTask?.cancel()
                     }
                 }
 
@@ -396,17 +403,20 @@ final class LauncherModel: ObservableObject {
         }
     }
 
+    /// Хвост лога запущенной игры. Читаем только `game-*.log`, чтобы в окно
+    /// не подмешивались launcher.log и neoforge-install.log из той же папки.
     private func startLogTail() {
+        logTask?.cancel()
         let dir = paths.logs
-        Task.detached {
+        logTask = Task.detached {
             var lastSize: UInt64 = 0
-            while true {
+            while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 800_000_000)
                 guard let files = try? FileManager.default.contentsOfDirectory(
                     at: dir, includingPropertiesForKeys: [.contentModificationDateKey]
                 ) else { continue }
                 guard let newest = files
-                    .filter({ $0.pathExtension == "log" })
+                    .filter({ $0.pathExtension == "log" && $0.lastPathComponent.hasPrefix("game-") })
                     .sorted(by: { a, b in
                         let da = (try? a.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
                         let db = (try? b.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast

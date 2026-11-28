@@ -51,7 +51,9 @@ enum Net {
     }
 
     /// Скачивание в файл с проверкой sha1 и прогрессом 0…1.
+    /// `sizeHint` — известный размер файла: тогда HEAD-запрос не нужен.
     static func download(_ url: String, to dest: URL, expectedSha1: String? = nil,
+                         sizeHint: Int64? = nil,
                          onProgress: ((Double) -> Void)? = nil) throws {
         try FileManager.default.createDirectory(at: dest.deletingLastPathComponent(),
                                                 withIntermediateDirectories: true)
@@ -67,7 +69,16 @@ enum Net {
         req.timeoutInterval = 300
         req.setValue("HomeCraftLauncher/1.0", forHTTPHeaderField: "User-Agent")
 
-        let total = remoteSize(url)
+        // HEAD-запрос нужен только для отображения прогресса: без обработчика
+        // или при известном размере не тратим на него лишний round-trip.
+        let total: Int64
+        if let sizeHint {
+            total = sizeHint
+        } else if onProgress != nil {
+            total = remoteSize(url)
+        } else {
+            total = 0
+        }
         let tmp = dest.appendingPathExtension("part")
         try? FileManager.default.removeItem(at: tmp)
 

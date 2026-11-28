@@ -1,8 +1,8 @@
 import SwiftUI
 import AppKit
 
-/// Приложение живёт в Dock, даже если все окна закрыты:
-/// SwiftUI по умолчанию завершает процесс вместе с последним окном.
+/// Лаунчер закрывается вместе с окном: игра запускается отдельным процессом
+/// и не зависит от времени жизни приложения.
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         true

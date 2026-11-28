@@ -100,7 +100,9 @@ enum Vanilla {
             let group = parts[0].replacingOccurrences(of: ".", with: "/")
             let artifact = parts[1]
             let ver = parts[2]
-            let file = libDir.appendingPathComponent("\(group)/\(artifact)/\(ver)/\(artifact)-\(ver).jar")
+            // Приоритет — путь из манифеста: он совпадает с тем, что ждёт Launch.ensureFiles.
+            let relPath = art.path ?? "\(group)/\(artifact)/\(ver)/\(artifact)-\(ver).jar"
+            let file = libDir.appendingPathComponent(relPath)
             try Net.download(art.url, to: file, expectedSha1: art.sha1)
             classpath.append(file.path)
             let f = 0.30 + 0.45 * (Double(i + 1) / Double(max(1, libs.count)))

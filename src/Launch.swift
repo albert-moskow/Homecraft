@@ -19,10 +19,17 @@ enum Launch {
     private struct Rule {
         let action: String
         let osName: String?
-        func applies() -> Bool {
-            guard let osName else { return true }
-            return osName == "osx" && action == "allow"
-        }
+        /// Совпадает ли правило с текущей ОС (macOS).
+        func matches() -> Bool { osName == nil || osName == "osx" }
+    }
+
+    /// Семантика правил Mojang: последнее совпавшее правило выигрывает.
+    /// Паттерн `[allow, disallow osx]` должен исключать библиотеку на macOS —
+    /// простой `contains { allow }` здесь ошибочно возвращает true.
+    private static func allowed(_ rules: [Rule]) -> Bool {
+        var result = true
+        for rule in rules where rule.matches() { result = (rule.action == "allow") }
+        return result
     }
 
     private struct Library {
@@ -31,7 +38,6 @@ enum Launch {
         var url: String?           // из downloads.artifact.url
         var sha1: String?
         var rules: [Rule] = []
-        var isNative = false
         var nativePath: String?
         var nativeURL: String?
         var nativeSha1: String?
@@ -95,10 +101,6 @@ enum Launch {
                     }
                 }
             }
-            // Нативы с классификатором natives-* кладём в classpath:
-            // они не модульные, но содержат .dylib и нужны JVM для загрузки.
-            if name.contains(":natives-") { lib.isNative = false }
-
             // NeoForge/Forge кладут часть библиотек без downloads — путь вычисляем из maven-координат.
             if lib.path == nil {
                 lib.path = mavenPath(name)
@@ -209,9 +211,7 @@ enum Launch {
             }
         }
 
-        let libs = m.libraries.filter { lib in
-            lib.rules.isEmpty || lib.rules.contains { $0.applies() }
-        }
+        let libs = m.libraries.filter { allowed($0.rules) }
         for (i, lib) in libs.enumerated() {
             guard let path = lib.path, let url = lib.url else { continue }
             let dest = paths.game.appendingPathComponent("libraries/\(path)")
@@ -237,7 +237,7 @@ enum Launch {
     static func run(versionId: String, paths: Paths, java: URL, opts: Options,
                     progress: @escaping (String, Double) -> Void) throws -> Process {
         let m = try loadManifest(versionId: versionId, paths: paths)
-        try ensureFiles(m, paths: paths) { msg, f in progress(msg, 0.55 + f * 0.2) }
+        try ensureFiles(m, paths: paths) { msg, f in progress(msg, 0.9 + f * 0.09) }
 
         let libDir = paths.game.appendingPathComponent("libraries").path
         let nativesDir = paths.game.appendingPathComponent("versions/\(versionId)/natives").path
@@ -258,7 +258,7 @@ enum Launch {
         // classpath — все не-нативные библиотеки + клиентский jar.
         var classpath: [String] = []
         var cpSeen = Set<String>()
-        for lib in m.libraries where !lib.isNative {
+        for lib in m.libraries {
             guard let p = lib.path else { continue }
             let full = "\(libDir)/\(p)"
             // Дубликаты в classpath ломают securejarhandler ("Duplicate key").

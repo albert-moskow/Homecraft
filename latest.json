@@ -1,6 +1,6 @@
 {
-  "version": "1.6.8",
-  "url": "https://github.com/albert-moskow/Homecraft/releases/download/v1.6.8/HomeCraft-macOS.zip",
-  "sha256": "8eb44f386d9714ba756398ed66f568cd9bdaa279dd6e315a039261811408512a",
+  "version": "1.6.9",
+  "url": "https://github.com/albert-moskow/Homecraft/releases/download/v1.6.9/HomeCraft-macOS.zip",
+  "sha256": "267042308ebc44ad0294ae152951fa11da2ed7f5971d7bca2bc3bffbf490587c",
   "notes": "Готовый набор схем (Forgematica, BuildPrint) в личных модах: голограмма постройки и принтер"
 }

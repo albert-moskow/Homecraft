@@ -35,7 +35,14 @@ struct VersionIndex: Codable {
 
 struct VersionMeta: Codable {
     struct AssetIndex: Codable { let id: String; let url: String; let sha1: String }
-    struct Download: Codable { let url: String; let sha1: String; let size: Int64 }
+    /// `path` есть у артефактов библиотек, но не у client/assetIndex —
+    /// поэтому опциональный, иначе JSON манифеста не декодируется.
+    struct Download: Codable {
+        let url: String
+        let sha1: String
+        let size: Int64
+        let path: String?
+    }
     struct Downloads: Codable {
         let client: Download
         let client_mappings: Download?

@@ -1,5 +1,5 @@
 {
- "version": "1.0.7",
+ "version": "1.0.8",
  "name": "HomeCraft",
  "minecraftVersion": "1.21.1",
  "neoForgeVersion": "21.1.268",
@@ -317,6 +317,20 @@
    "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/CreateDragonsPlus-1.11.9.jar",
    "sha1": "67ffcb61207a7dbc6b1e70f0473ddbacb19d44eb",
    "size": 1085674,
+   "side": "both"
+  },
+  {
+   "path": "mods/let_it_walk-0.1.5.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/let_it_walk-0.1.5.jar",
+   "sha1": "2c780a37abc3252e7f03440244aad0ddb3ac90f2",
+   "size": 730661,
+   "side": "both"
+  },
+  {
+   "path": "mods/sable-neoforge-1.21.1-2.0.6.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/sable-neoforge-1.21.1-2.0.6.jar",
+   "sha1": "cf46f7e8c1511f170abcdbee739944f0540549bf",
+   "size": 12986135,
    "side": "both"
   }
  ],

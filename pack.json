@@ -1,5 +1,5 @@
 {
- "version": "1.0.5",
+ "version": "1.0.6",
  "name": "HomeCraft",
  "minecraftVersion": "1.21.1",
  "neoForgeVersion": "21.1.268",
@@ -233,6 +233,48 @@
    "url": "https://github.com/albert-moskow/Homecraft/raw/main/servers.dat",
    "sha1": "834172891dc26d7ec14adf7216daa11ea9299f96",
    "size": 215,
+   "side": "client"
+  },
+  {
+   "path": "mods/sodium-neoforge-0.8.13+mc1.21.1.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/sodium-neoforge-0.8.13+mc1.21.1.jar",
+   "sha1": "1757289be21ed18db5b0d90703fa3db1b2de5693",
+   "size": 1292934,
+   "side": "client"
+  },
+  {
+   "path": "mods/modernfix-neoforge-5.28.0+mc1.21.1.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/modernfix-neoforge-5.28.0+mc1.21.1.jar",
+   "sha1": "394ceee6751bb4139972337828d6b2fb61272a85",
+   "size": 643128,
+   "side": "client"
+  },
+  {
+   "path": "mods/ferritecore-7.0.3-neoforge.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/ferritecore-7.0.3-neoforge.jar",
+   "sha1": "9563692efb708b6b568df27a01ec52f6311928ef",
+   "size": 121559,
+   "side": "client"
+  },
+  {
+   "path": "mods/entityculling-neoforge-1.12.2-mc1.21.1.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/entityculling-neoforge-1.12.2-mc1.21.1.jar",
+   "sha1": "c99da414f58cf75b97a9e6f0f688a12e3b6ae01b",
+   "size": 1524256,
+   "side": "client"
+  },
+  {
+   "path": "mods/ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
+   "sha1": "f991166f7c82b493481c876e3c83c9fac4159671",
+   "size": 368896,
+   "side": "client"
+  },
+  {
+   "path": "mods/dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar",
+   "sha1": "35b17e95b2b65930116ccc83e0cc358ac1bfcf9e",
+   "size": 220193,
    "side": "client"
   }
  ],

@@ -1,5 +1,5 @@
 {
- "version": "1.0.6",
+ "version": "1.0.7",
  "name": "HomeCraft",
  "minecraftVersion": "1.21.1",
  "neoForgeVersion": "21.1.268",
@@ -276,6 +276,48 @@
    "sha1": "35b17e95b2b65930116ccc83e0cc358ac1bfcf9e",
    "size": 220193,
    "side": "client"
+  },
+  {
+   "path": "mods/copycats-3.0.11+mc.1.21.1-neoforge.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/copycats-3.0.11+mc.1.21.1-neoforge.jar",
+   "sha1": "020a921b43794bb2172d48a5e6ec4a4f56a681b9",
+   "size": 1805121,
+   "side": "both"
+  },
+  {
+   "path": "mods/createaddition-1.7.2.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/createaddition-1.7.2.jar",
+   "sha1": "8e7158d3144b1ee97e58092fe006675b0e09f6d8",
+   "size": 1772844,
+   "side": "both"
+  },
+  {
+   "path": "mods/createdieselgenerators-1.21.1-1.3.16.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/createdieselgenerators-1.21.1-1.3.16.jar",
+   "sha1": "93e12d7febbe8b032b8609a5994db90a928cf556",
+   "size": 3155795,
+   "side": "both"
+  },
+  {
+   "path": "mods/create_jetpack-forge-5.2.1.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/create_jetpack-forge-5.2.1.jar",
+   "sha1": "cbd949c62723d805c2ab019def6e6718c50037b8",
+   "size": 495109,
+   "side": "both"
+  },
+  {
+   "path": "mods/create-enchantment-industry-2.4.2.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/create-enchantment-industry-2.4.2.jar",
+   "sha1": "4ad5c181c805a548e15892500b07c0c0f88f0734",
+   "size": 1283517,
+   "side": "both"
+  },
+  {
+   "path": "mods/CreateDragonsPlus-1.11.9.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/CreateDragonsPlus-1.11.9.jar",
+   "sha1": "67ffcb61207a7dbc6b1e70f0473ddbacb19d44eb",
+   "size": 1085674,
+   "side": "both"
   }
  ],
  "jvmArgs": [

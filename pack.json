@@ -1,5 +1,5 @@
 {
- "version": "1.0.8",
+ "version": "1.0.9",
  "name": "HomeCraft",
  "minecraftVersion": "1.21.1",
  "neoForgeVersion": "21.1.268",
@@ -332,6 +332,34 @@
    "sha1": "cf46f7e8c1511f170abcdbee739944f0540549bf",
    "size": 12986135,
    "side": "both"
+  },
+  {
+   "path": "mods/create-aeronautics-bundled-1.21.1-1.3.3.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/create-aeronautics-bundled-1.21.1-1.3.3.jar",
+   "sha1": "fc2757dad6ac888fc7624865d8ad2d2e02fad8f3",
+   "size": 33133981,
+   "side": "both"
+  },
+  {
+   "path": "mods/createatomic-1.3.2.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/createatomic-1.3.2.jar",
+   "sha1": "fd3dfd5aa1b542183503ae994f77c1818a41e763",
+   "size": 1054429,
+   "side": "both"
+  },
+  {
+   "path": "mods/snatched-1.2.1-neoforge-1.21.1.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/snatched-1.2.1-neoforge-1.21.1.jar",
+   "sha1": "7a640e24e5b43a855070d58745f94e62e382b49c",
+   "size": 1559466,
+   "side": "both"
+  },
+  {
+   "path": "mods/wildfires-gender.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/wildfires-gender.jar",
+   "sha1": "f2e4027d0943c04700173a97c88aaebb1f1777ad",
+   "size": 835948,
+   "side": "client"
   }
  ],
  "jvmArgs": [

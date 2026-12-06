@@ -1,5 +1,5 @@
 {
- "version": "1.0.10",
+ "version": "1.0.11",
  "name": "HomeCraft",
  "minecraftVersion": "1.21.1",
  "neoForgeVersion": "21.1.268",
@@ -359,6 +359,13 @@
    "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/wildfires-gender.jar",
    "sha1": "f2e4027d0943c04700173a97c88aaebb1f1777ad",
    "size": 835948,
+   "side": "client"
+  },
+  {
+   "path": "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar",
+   "sha1": "58204c60c8f8b983dcb184b6104193ebf488b79f",
+   "size": 353558,
    "side": "client"
   }
  ],

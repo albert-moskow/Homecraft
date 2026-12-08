@@ -1,5 +1,5 @@
 {
- "version": "1.0.13",
+ "version": "1.0.14",
  "name": "HomeCraft",
  "minecraftVersion": "1.21.1",
  "neoForgeVersion": "21.1.268",
@@ -422,6 +422,27 @@
    "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/create-new-age-1.2.0+neoforge-mc1.21.1.jar",
    "sha1": "849df57070ffa75c2446b9c460d03f6b49fa089e",
    "size": 1644485,
+   "side": "both"
+  },
+  {
+   "path": "mods/tameablefoxes-1.0.3-neoforge-1.21.1.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/tameablefoxes-1.0.3-neoforge-1.21.1.jar",
+   "sha1": "f375170ccd7c3b76977ad7c0a894440ca3657645",
+   "size": 18096,
+   "side": "both"
+  },
+  {
+   "path": "mods/forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar",
+   "sha1": "1fe1ca9f440cd30c86186e42505694b70ececc11",
+   "size": 5612888,
+   "side": "both"
+  },
+  {
+   "path": "mods/owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar",
+   "sha1": "3a7f843ce3a4d24f8765a74bc5dde914b316b992",
+   "size": 1223197,
    "side": "both"
   }
  ],

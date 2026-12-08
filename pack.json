@@ -1,5 +1,5 @@
 {
- "version": "1.0.12",
+ "version": "1.0.13",
  "name": "HomeCraft",
  "minecraftVersion": "1.21.1",
  "neoForgeVersion": "21.1.268",
@@ -402,6 +402,27 @@
    "sha1": "2936c9cb9dfbdab145fe6f1e8ae2c68915246a5f",
    "size": 1427078,
    "side": "client"
+  },
+  {
+   "path": "mods/tfmg-1.2.0.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/tfmg-1.2.0.jar",
+   "sha1": "b520f3687f60a69eb265ff5b9a16759b9e124103",
+   "size": 4924243,
+   "side": "both"
+  },
+  {
+   "path": "mods/create_submarine-3.4.8.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/create_submarine-3.4.8.jar",
+   "sha1": "5c1ae9efd408e8be0d373b36e37a0416ba4b2a19",
+   "size": 12435647,
+   "side": "both"
+  },
+  {
+   "path": "mods/create-new-age-1.2.0+neoforge-mc1.21.1.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/create-new-age-1.2.0+neoforge-mc1.21.1.jar",
+   "sha1": "849df57070ffa75c2446b9c460d03f6b49fa089e",
+   "size": 1644485,
+   "side": "both"
   }
  ],
  "jvmArgs": [

@@ -1,5 +1,5 @@
 {
- "version": "1.0.14",
+ "version": "1.0.15",
  "name": "HomeCraft",
  "minecraftVersion": "1.21.1",
  "neoForgeVersion": "21.1.268",
@@ -443,6 +443,13 @@
    "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar",
    "sha1": "3a7f843ce3a4d24f8765a74bc5dde914b316b992",
    "size": 1223197,
+   "side": "both"
+  },
+  {
+   "path": "mods/foxesstuff-neoforge-1.1.1.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/foxesstuff-neoforge-1.1.1.jar",
+   "sha1": "cc2f44caf4d346046fe96292d44800edd6e13d01",
+   "size": 158710,
    "side": "both"
   }
  ],

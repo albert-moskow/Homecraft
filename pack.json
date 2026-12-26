@@ -1,5 +1,5 @@
 {
- "version": "1.0.15",
+ "version": "1.0.16",
  "name": "HomeCraft",
  "minecraftVersion": "1.21.1",
  "neoForgeVersion": "21.1.268",
@@ -450,6 +450,41 @@
    "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/foxesstuff-neoforge-1.1.1.jar",
    "sha1": "cc2f44caf4d346046fe96292d44800edd6e13d01",
    "size": 158710,
+   "side": "both"
+  },
+  {
+   "path": "mods/Vampirism-1.21-1.10.14.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/Vampirism-1.21-1.10.14.jar",
+   "sha1": "99b45cc321e91ccaa640013f5c667b2bc2ea3930",
+   "size": 12528003,
+   "side": "both"
+  },
+  {
+   "path": "mods/FallingTree-1.21.1-1.21.1.11.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/FallingTree-1.21.1-1.21.1.11.jar",
+   "sha1": "7e1b3ee0ba89b556d5a468797bb1b5f4e2b8ccb7",
+   "size": 496356,
+   "side": "server"
+  },
+  {
+   "path": "mods/tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
+   "sha1": "8237c346cb4c4f5ef34e489d11fca1c4deae0753",
+   "size": 68563537,
+   "side": "both"
+  },
+  {
+   "path": "mods/superbwarfare-0.8.9.1-final-mc1.21.1-5b92ebe1.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/superbwarfare-0.8.9.1-final-mc1.21.1-5b92ebe1.jar",
+   "sha1": "543fe1e639969ef0717250c5122ad57bdbdc817b",
+   "size": 41662881,
+   "side": "both"
+  },
+  {
+   "path": "mods/SBW-Drone-Warfare-1.21.1-NeoForge-1.0.6.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/SBW-Drone-Warfare-1.21.1-NeoForge-1.0.6.jar",
+   "sha1": "a672a637bb6b8067b9e05394740a178094a2a4b9",
+   "size": 20564399,
    "side": "both"
   }
  ],

@@ -404,10 +404,10 @@
    "side": "client"
   },
   {
-   "path": "mods/tfmg-1.2.0.jar",
-   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/tfmg-1.2.0.jar",
-   "sha1": "b520f3687f60a69eb265ff5b9a16759b9e124103",
-   "size": 4924243,
+   "path": "mods/tfmg-1.21.1-1.3.3a-community.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/tfmg-1.21.1-1.3.3a-community.jar",
+   "sha1": "05869fc36732f40c1a23770208b0b7cb649373a6",
+   "size": 5631220,
    "side": "both"
   },
   {

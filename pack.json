@@ -1,5 +1,5 @@
 {
- "version": "1.0.16",
+ "version": "1.0.17",
  "name": "HomeCraft",
  "minecraftVersion": "1.21.1",
  "neoForgeVersion": "21.1.268",
@@ -485,6 +485,20 @@
    "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/SBW-Drone-Warfare-1.21.1-NeoForge-1.0.6.jar",
    "sha1": "a672a637bb6b8067b9e05394740a178094a2a4b9",
    "size": 20564399,
+   "side": "both"
+  },
+  {
+   "path": "mods/waystones-neoforge-1.21.1-21.1.48.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/waystones-neoforge-1.21.1-21.1.48.jar",
+   "sha1": "0ae4ae9ae6622e9dfca22cf611f995b0d5468919",
+   "size": 1254655,
+   "side": "both"
+  },
+  {
+   "path": "mods/balm-neoforge-1.21.1-21.0.68.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/balm-neoforge-1.21.1-21.0.68.jar",
+   "sha1": "be8a1146d9d551edb115096c3045711360775fb0",
+   "size": 786009,
    "side": "both"
   }
  ],

@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""Auto-test: связка CPM + Wildfire's Gender + cpm-fgm-compat.
+
+Два режима:
+  python3 check_cpm_fgm_compat.py            # офлайн: pack.json -> jar'ы -> метаданные -> миксин-цель
+  python3 check_cpm_fgm_compat.py --log F    # рантайм: разбор latest.log клиентской сборки
+
+Выход: печатает таблицу PASS/FAIL, exit 1 если хоть одна проверка упала.
+Зависимости: только stdlib. Тянуть jar'ы можно как с GitHub raw (как это делает
+лаунчер), так и из локальной папки mods/ (--local).
+"""
+import hashlib
+import io
+import json
+import re
+import sys
+import urllib.request
+import zipfile
+from pathlib import Path
+
+BASE = "https://github.com/albert-moskow/Homecraft/raw/main/"
+TARGETS = {
+    "cpm": "mods/CustomPlayerModels-1.21-0.6.28a.jar",
+    "wildfire_gender": "mods/wildfires-gender.jar",
+    "fgm_cpm_compat": "mods/cpm-fgm-compat-0.1.2-mc1.21-1.21.1-neoforge.jar",
+}
+MC_VERSION = "1.21.1"
+NEOFORGE = "21.1.268"
+
+results = []
+
+
+def check(name, ok, detail=""):
+    results.append((name, ok, detail))
+    print(("PASS" if ok else "FAIL") + "  " + name + ("  — " + detail if detail else ""))
+
+
+# ---------- простые распенсеры без внешних зависимостей ----------
+
+def parse_mods_toml(text):
+    """Минимальный разбор neoforge.mods.toml: [[mods]] и [[dependencies.<id>]]."""
+    mods, deps = [], []
+    section = None
+    cur = None
+    for raw in text.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        m = re.match(r"\[\[(mods|dependencies\.\w+)\]\]", line)
+        if m:
+            name = m.group(1)
+            if name == "mods":
+                cur = {}
+                mods.append(cur)
+            else:
+                cur = {}
+                deps.append(cur)
+            continue
+        if cur is None or not line:
+            continue
+        kv = re.match(r'(\w+)\s*=\s*"([^"]*)"', line)
+        if kv:
+            cur[kv.group(1)] = kv.group(2)
+    return mods, deps
+
+
+def vkey(v):
+    """Ключ сортировки версии: '0.6.28a' -> (0,6,28,'a'), '21.1.268' -> (21,1,268,'')."""
+    parts = re.findall(r"\d+|[A-Za-z]+", v)
+    return tuple(int(p) if p.isdigit() else p for p in parts)
+
+
+def range_contains(spec, version):
+    """Версионный диапазонFML: '[3.2.2]' — точная, '[a,b)' — от-до, '[a,)' — минимум,
+    '[1.21],[1.21.1]' — объединение; закрывающая скобка ']' или ')'."""
+    v = vkey(version)
+    matched = False
+    for rng in re.findall(r"\[([^\]\)]*)[\]\)]", spec):
+        matched = True
+        lo, hi = (rng.split(",", 1) + [""])[:2] if "," in rng else (rng, None)
+        if lo.strip() and v < vkey(lo.strip()):
+            continue
+        if hi and hi.strip() and hi.strip() not in (")", "]") and v >= vkey(hi.strip()):
+            continue
+        return True
+    return False  # ни один range не совпал (или spec пустой)
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "homecraft-pack-test"})
+    return urllib.request.urlopen(req, timeout=60).read()
+
+
+def load_jar_bytes(path_or_url, local_dir=None):
+    if local_dir:
+        return (Path(local_dir) / path_or_url.split("/")[-1]).read_bytes()
+    return fetch(BASE + path_or_url)
+
+
+def jar_read(zf, name):
+    return zf.read(name).decode("utf-8", "replace")
+
+
+# ---------- основная офлайн-проверка ----------
+
+def main_offline(local_dir=None):
+    pack = json.loads(fetch(BASE + "pack.json"))
+    check("pack.json читается с GitHub", True, "version " + pack["version"])
+
+    by_path = {f["path"]: f for f in pack["files"]}
+    jars = {}
+    for modid, path in TARGETS.items():
+        entry = by_path.get(path)
+        if not entry:
+            check(f"{modid}: запись в pack.json", False, path + " отсутствует")
+            continue
+        data = load_jar_bytes(path, local_dir)
+        sha = hashlib.sha1(data).hexdigest()
+        ok = sha == entry["sha1"] and len(data) == entry["size"]
+        check(f"{modid}: jar по pack.json (sha1+size)", ok, f"{len(data)}B {sha[:12]}")
+        jars[modid] = zipfile.ZipFile(io.BytesIO(data))
+
+    if len(jars) < 3:
+        return 1
+
+    # метаданные каждого мода
+    meta = {}
+    for modid, zf in jars.items():
+        toml_name = next(n for n in zf.namelist() if n.endswith("mods.toml"))
+        mods, deps = parse_mods_toml(jar_read(zf, toml_name))
+        meta[modid] = (mods[0], deps)
+        check(f"{modid}: mods.toml найден", True, f"{mods[0].get('modId')} {mods[0].get('version')}")
+
+    # MC/NeoForge range у каждого мода живёт в его [[dependencies.<modid>]], не в [[mods]]
+    for modid, (m, deps) in meta.items():
+        dmap = {d.get("modId"): d for d in deps}
+        mc_rng = dmap.get("minecraft", {}).get("versionRange")
+        nf_rng = dmap.get("neoforge", {}).get("versionRange")
+        check(f"{modid}: MC {MC_VERSION} в deps.range", bool(mc_rng) and range_contains(mc_rng, MC_VERSION),
+              mc_rng or "не объявлена")
+        check(f"{modid}: NeoForge {NEOFORGE} в deps.range", bool(nf_rng) and range_contains(nf_rng, NEOFORGE),
+              nf_rng or "не объявлена")
+
+    cpm_ver = meta["cpm"][0]["version"]
+    gen_ver = meta["wildfire_gender"][0]["version"]
+    check("CPM ровно 0.6.28a (требование компата)", cpm_ver == "0.6.28a", cpm_ver)
+    check("Gender ровно 3.2.2 (требование компата)", gen_ver == "3.2.2", gen_ver)
+
+    _, cdeps = meta["fgm_cpm_compat"]
+    for dep in cdeps:
+        did = dep.get("modId")
+        rng = dep.get("versionRange", "")
+        if did == "minecraft":
+            check("compat: MC range покрывает " + MC_VERSION, range_contains(rng, MC_VERSION), rng)
+        elif did == "neoforge":
+            check(f"compat: NeoForge {NEOFORGE} в range", range_contains(rng, NEOFORGE), rng)
+        elif did == "cpm":
+            check("compat: cpm " + cpm_ver + " в range " + rng, range_contains(rng, cpm_ver), rng)
+        elif did == "wildfire_gender":
+            check("compat: wildfire_gender " + gen_ver + " в range " + rng, range_contains(rng, gen_ver), rng)
+
+    # миксин: цель должна существовать в jar gender
+    compat = jars["fgm_cpm_compat"]
+    cfg = json.loads(jar_read(compat, "fgm_cpm_compat.mixins.json"))
+    mixin_classes = cfg.get("client", []) or cfg.get("mixins", [])
+    pkg = cfg.get("package", "")
+    for mx in mixin_classes:
+        cls_path = pkg.replace(".", "/") + "/" + mx + ".class"
+        data = compat.read(cls_path)
+        # цель миксина — @Parget-строка "com.wildfire.render.GenderLayer" (точки) или путь со слэшами
+        cand = re.findall(rb"[\w/$.]*wildfire[\w/$.]*", data)
+        paths = {c.decode().strip("L;").replace(".", "/") for c in cand}
+        target = next((t for t in sorted(paths) if "/render/" in t and t.endswith("GenderLayer")),
+                      sorted(paths)[0] if paths else "")
+        target = target + ".class" if target else ""
+        ok = bool(target) and target in jars["wildfire_gender"].namelist()
+        check(f"миксин {mx}: цель есть в gender jar", ok, target or "не найдена")
+
+    # компат-поля в GenderLayer-миксине ссылаются на CPM-скин: CPM jar должен содержать skin-механику
+    cpm_names = jars["cpm"].namelist()
+    has_skin = any("SkinManager" in n or "skins" in n.lower() for n in cpm_names)
+    check("CPM jar содержит skin-механику", has_skin, "")
+
+    failed = [r for r in results if not r[1]]
+    print("\nИТОГ: " + ("ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ" if not failed else f"ПРОВАЛЕНО: {len(failed)}"))
+    return 0 if not failed else 1
+
+
+# ---------- рантайм-проверка по логу клиента ----------
+
+def main_log(path):
+    log = Path(path).read_text("utf-8", "replace")
+    for modid in TARGETS:
+        ok = modid in log or ("fgm_cpm_compat" in log if modid == "fgm_cpm_compat" else False)
+        check(f"лог: мод {modid} загружался", ok)
+    fail_pat = re.compile(
+        r"MixinApplyError|failed to apply|not applied|Critical failure|"
+        r"MixinTargetNotFound|fgm_cpm_compat.*(error|fail|warn)", re.I)
+    bad = fail_pat.findall(log)
+    check("лог: нет ошибок миксина/компата", not bad, "; ".join(bad[:3]))
+    failed = [r for r in results if not r[1]]
+    print("\nИТОГ: " + ("ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ" if not failed else f"ПРОВАЛЕНО: {len(failed)}"))
+    return 0 if not failed else 1
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    if "--log" in args:
+        sys.exit(main_log(args[args.index("--log") + 1]))
+    local = args[args.index("--local") + 1] if "--local" in args else None
+    sys.exit(main_offline(local))

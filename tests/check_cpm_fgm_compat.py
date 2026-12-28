@@ -262,6 +262,30 @@ def main_server():
             where = "на сервере (для sync)" if name in remote else "только клиент (по pack.json)"
             check(f"server: {name} (side={side})", True, where)
 
+    # Android-раздача (AutoModpack): моды связки обязаны быть в automodpack-content.json
+    # с совпадающими sha1 — иначе у Android-игроков несинхрон моделей / «грудь с Alex».
+    android_expect = {}
+    for path, entry in local_mods.items():
+        name = path.split("/")[-1]
+        if name in ("CustomPlayerModels-1.21-0.6.28a.jar", "wildfires-gender.jar",
+                    "cpm-fgm-compat-0.1.2-mc1.21-1.21.1-neoforge.jar"):
+            android_expect[name] = entry["sha1"]
+    try:
+        raw = subprocess.check_output(
+            ["ssh", "-i", key, "-o", "IdentitiesOnly=yes", "-o", "ConnectTimeout=10", host,
+             "cat ~/mc/data/automodpack/host-modpack/automodpack-content.json"], timeout=60).decode()
+        dist = {Path(e["file"]).name: e["sha1"] for e in json.loads(raw)["list"] if e.get("type") == "mod"}
+        check("automodpack: раздача читается", True, f"{len(dist)} модов")
+        for name, sha in android_expect.items():
+            if name not in dist:
+                check(f"automodpack: {name}", False, "нет в раздаче — Android не получит")
+            elif dist[name] == sha:
+                check(f"automodpack: {name}", True, "sha1 совпал")
+            else:
+                check(f"automodpack: {name}", False, "sha1 в раздаче отличается")
+    except Exception as e:
+        check("automodpack: раздача читается", False, str(e)[:100])
+
     failed = [r for r in results if not r[1]]
     print("\nИТОГ: " + ("ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ" if not failed else f"ПРОВАЛЕНО: {len(failed)}"))
     return 0 if not failed else 1

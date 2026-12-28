@@ -1,5 +1,5 @@
 {
- "version": "1.0.18",
+ "version": "1.0.19",
  "name": "HomeCraft",
  "minecraftVersion": "1.21.1",
  "neoForgeVersion": "21.1.268",
@@ -19,11 +19,25 @@
    "side": "both"
   },
   {
-   "path": "mods/CustomPlayerModels-1.21-0.6.27a.jar",
-   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/CustomPlayerModels-1.21-0.6.27a.jar",
-   "sha1": "34d57efcc56c043f89c61f169944d7b95c11f504",
-   "size": 2793136,
+   "path": "mods/CustomPlayerModels-1.21-0.6.28a.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/CustomPlayerModels-1.21-0.6.28a.jar",
+   "sha1": "b996b1ee727571a0c3b1cb652730cf8aad07ac28",
+   "size": 2801488,
    "side": "both"
+  },
+  {
+   "path": "mods/cpm-fgm-compat-0.1.2-mc1.21-1.21.1-neoforge.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/cpm-fgm-compat-0.1.2-mc1.21-1.21.1-neoforge.jar",
+   "sha1": "d8bf058706a89f0c8aec54d1809dd220d53c85fa",
+   "size": 226981,
+   "side": "client"
+  },
+  {
+   "path": "mods/wildfires-gender.jar",
+   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/wildfires-gender.jar",
+   "sha1": "f2e4027d0943c04700173a97c88aaebb1f1777ad",
+   "size": 835948,
+   "side": "client"
   },
   {
    "path": "mods/PlayerRevive_NEOFORGE_v2.1.2_mc1.21.1.jar",
@@ -354,7 +368,7 @@
    "size": 1559466,
    "side": "both"
   },
-{
+  {
    "path": "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar",
    "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar",
    "sha1": "58204c60c8f8b983dcb184b6104193ebf488b79f",

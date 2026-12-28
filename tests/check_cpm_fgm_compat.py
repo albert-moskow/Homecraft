@@ -8,11 +8,18 @@
 Выход: печатает таблицу PASS/FAIL, exit 1 если хоть одна проверка упала.
 Зависимости: только stdlib. Тянуть jar'ы можно как с GitHub raw (как это делает
 лаунчер), так и из локальной папки mods/ (--local).
+
+Режим --server: сверяет pack.json с сервером (~/mc/data/mods) по SSH.
+  side=both   -> MUST быть на сервере и sha1 совпадать (иначе FAIL — как с CPM)
+  side=client -> на сервере не обязателен (если стоит — INFO: серверный sync)
+Переменные: HC_SSH_HOST (default albert@192.168.1.149), HC_SSH_KEY (default ~/.ssh/id_ed25519).
 """
 import hashlib
 import io
 import json
+import os
 import re
+import subprocess
 import sys
 import urllib.request
 import zipfile
@@ -201,9 +208,58 @@ def main_log(path):
     return 0 if not failed else 1
 
 
+# ---------- серверный режим: pack.json vs ~/mc/data/mods ----------
+
+def main_server():
+    pack = json.loads(fetch(BASE + "pack.json"))
+    check("pack.json читается с GitHub", True, "version " + pack["version"])
+
+    host = os.environ.get("HC_SSH_HOST", "albert@192.168.1.149")
+    key = os.environ.get("HC_SSH_KEY", os.path.expanduser("~/.ssh/id_ed25519"))
+    cmd = ["ssh", "-i", key, "-o", "IdentitiesOnly=yes", "-o", "ConnectTimeout=10", host,
+           "cd ~/mc/data/mods && sha1sum *.jar 2>/dev/null"]
+    try:
+        out = subprocess.check_output(cmd, timeout=60).decode()
+    except Exception as e:
+        check("SSH до сервера", False, str(e)[:100])
+        return 1
+    remote = {}
+    for line in out.splitlines():
+        sha, _, name = line.partition("  ")
+        if sha and name.strip():
+            remote[Path(name.strip()).name] = sha
+    check("SSH до сервера", True, f"на сервере {len(remote)} jar")
+
+    local_mods = {}
+    for f in pack["files"]:
+        if f["path"].startswith("mods/"):
+            local_mods[f["path"]] = f
+    mods_path = Path(__file__).resolve().parent.parent / "mods"
+
+    for path, entry in sorted(local_mods.items()):
+        name = path.split("/")[-1]
+        side = entry.get("side", "both")
+        if side == "both":
+            if name not in remote:
+                check(f"server: {name} (side=both)", False, "нет в ~/mc/data/mods — сервер не синхронизирует")
+            elif remote[name] == entry["sha1"]:
+                check(f"server: {name} (side=both)", True, "sha1 совпал")
+            else:
+                check(f"server: {name} (side=both)", False, "sha1 на сервере отличается")
+        else:
+            where = "на сервере (для sync)" if name in remote else "только клиент (по pack.json)"
+            check(f"server: {name} (side={side})", True, where)
+
+    failed = [r for r in results if not r[1]]
+    print("\nИТОГ: " + ("ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ" if not failed else f"ПРОВАЛЕНО: {len(failed)}"))
+    return 0 if not failed else 1
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     if "--log" in args:
         sys.exit(main_log(args[args.index("--log") + 1]))
+    if "--server" in args:
+        sys.exit(main_server())
     local = args[args.index("--local") + 1] if "--local" in args else None
     sys.exit(main_offline(local))

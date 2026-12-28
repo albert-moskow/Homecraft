@@ -1,5 +1,5 @@
 {
- "version": "1.0.19",
+ "version": "1.0.20",
  "name": "HomeCraft",
  "minecraftVersion": "1.21.1",
  "neoForgeVersion": "21.1.268",
@@ -472,13 +472,6 @@
    "sha1": "7e1b3ee0ba89b556d5a468797bb1b5f4e2b8ccb7",
    "size": 496356,
    "side": "server"
-  },
-  {
-   "path": "mods/tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
-   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
-   "sha1": "8237c346cb4c4f5ef34e489d11fca1c4deae0753",
-   "size": 68563537,
-   "side": "both"
   },
   {
    "path": "mods/superbwarfare-0.8.9.1-final-mc1.21.1-5b92ebe1.jar",

@@ -172,7 +172,6 @@ def main_offline(local_dir=None):
     for mx in mixin_classes:
         cls_path = pkg.replace(".", "/") + "/" + mx + ".class"
         data = compat.read(cls_path)
-        # цель миксина — @Parget-строка "com.wildfire.render.GenderLayer" (точки) или путь со слэшами
         cand = re.findall(rb"[\w/$.]*wildfire[\w/$.]*", data)
         paths = {c.decode().strip("L;").replace(".", "/") for c in cand}
         target = next((t for t in sorted(paths) if "/render/" in t and t.endswith("GenderLayer")),
@@ -180,6 +179,19 @@ def main_offline(local_dir=None):
         target = target + ".class" if target else ""
         ok = bool(target) and target in jars["wildfire_gender"].namelist()
         check(f"миксин {mx}: цель есть в gender jar", ok, target or "не найдена")
+
+    # контракт переключения текстуры: компат обязан подменять getBreastTexture на CPM-текстуру,
+    # а gender обязан иметь точку хука getBreastTexture (иначе грудь всегда с ванильного скина Alex/Steve)
+    m0 = mixin_classes[0] if mixin_classes else "GenderLayerMixin"
+    mstr = re.findall(rb"[\x20-\x7e]{4,}", compat.read(pkg.replace(".", "/") + "/" + m0 + ".class"))
+    ms = {s.decode() for s in mstr}
+    check("компат: getBreastTexture подменяется", any("getBreastTexture" in s for s in ms))
+    check("компат: детект CPM-текстуры (dynamic/cpm_)", any("dynamic/cpm_" in s for s in ms))
+
+    gdata = jars["wildfire_gender"].read("com/wildfire/render/GenderLayer.class")
+    gstr = {s.decode() for s in re.findall(rb"[\x20-\x7e]{4,}", gdata)}
+    check("gender: хук getBreastTexture существует", any("getBreastTexture" in s for s in gstr))
+    check("gender: фолбэк — PlayerSkin (ваниль Alex/Steve)", any(s == "getSkin" or "PlayerSkin" in s for s in gstr))
 
     # компат-поля в GenderLayer-миксине ссылаются на CPM-скин: CPM jar должен содержать skin-механику
     cpm_names = jars["cpm"].namelist()

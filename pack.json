@@ -502,13 +502,6 @@
    "side": "both"
   },
   {
-   "path": "resourcepacks/Fresh-Moves-Plus-1.20.5-1.21.1.zip",
-   "url": "https://github.com/albert-moskow/Homecraft/raw/main/resourcepacks/Fresh-Moves-Plus-1.20.5-1.21.1.zip",
-   "sha1": "dd0de76181e957c4ddf7078783f6d854c90d0d02",
-   "size": 274432,
-   "side": "client"
-  },
-  {
    "path": "resourcepacks/Extended-Illumina-1.21x.zip",
    "url": "https://github.com/albert-moskow/Homecraft/raw/main/resourcepacks/Extended-Illumina-1.21x.zip",
    "sha1": "b085c0fc09aa3af013c9e28010bf684fbea62655",

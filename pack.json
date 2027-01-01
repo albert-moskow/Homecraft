@@ -1,5 +1,5 @@
 {
- "version": "1.0.21",
+ "version": "1.0.22",
  "name": "HomeCraft",
  "minecraftVersion": "1.21.1",
  "neoForgeVersion": "21.1.268",
@@ -500,13 +500,6 @@
    "sha1": "be8a1146d9d551edb115096c3045711360775fb0",
    "size": 786009,
    "side": "both"
-  },
-  {
-   "path": "mods/HoldMyItems-6.0.2-26.1-neoforge.jar",
-   "url": "https://github.com/albert-moskow/Homecraft/raw/main/mods/HoldMyItems-6.0.2-26.1-neoforge.jar",
-   "sha1": "d5bf68bc02209dea9ac5e9dadbf42411c854c9fa",
-   "size": 2600794,
-   "side": "client"
   },
   {
    "path": "resourcepacks/Fresh-Moves-Plus-1.20.5-1.21.1.zip",
